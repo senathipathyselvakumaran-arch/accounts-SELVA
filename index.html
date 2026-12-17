@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Selva Then Family</title>
+<meta name="theme-color" content="#5a0b3a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="claude:search" content="Selva Then Family is a monthly budget planner for a family. Allocate a monthly budget to Home, Farm and Exports, add line items under each with a budget, log the actual amount spent, and see the balance left. Styled as a clean ledger; similar to a simple budgeting spreadsheet.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<style>
+:root{--bg:#ffffff;--panel:#ffffff;--ink:#12302f;--mute:#5b7473;--line:#d3e6e5;--accent:#00707a;--onaccent:#fff;--ok:#00796b;--bad:#d62839;--bar:#12a0a0;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 "Times New Roman",Times,serif}
+main{max-width:900px;margin:0 auto;padding:24px 16px 56px}
+h1{font-size:1.1rem;margin:0;font-weight:700;color:var(--accent)}
+h2{font-size:1.3rem;margin:0;font-weight:700;color:var(--accent)}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.num{font-variant-numeric:tabular-nums}
+.lbl{color:var(--mute);font-size:.82rem;display:block}
+.stats{display:flex;flex-wrap:wrap;gap:12px 36px;font-size:1.25rem;font-weight:700}
+.big{font-size:clamp(1.6rem,6vw,2.4rem);line-height:1.1;letter-spacing:-.02em}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+section{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:10px;padding:18px;margin-top:20px}
+.gh{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.gh input{width:160px}
+input{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 9px;width:100%;min-width:0}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--accent);color:var(--onaccent);border:0;border-radius:6px;padding:9px 16px;font-weight:500}
+.ghost{background:none;border:0;color:var(--mute);padding:6px;border-radius:4px}
+.ghost:hover{color:var(--bad)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.trk{background:var(--line);border-radius:4px;height:8px;margin:4px 0 8px}
+.bar{height:8px;border-radius:4px;background:var(--bar)}.bar.over{background:var(--bad)}
+.note{font-size:.88rem;color:var(--mute);margin-bottom:6px}
+section.g{--panel:color-mix(in srgb,var(--accent) 7%,#fff);--line:color-mix(in srgb,var(--accent) 24%,#fff);--bar:color-mix(in srgb,var(--accent) 70%,#fff)}
+h3{font-size:1.15rem;margin:32px 0 -8px;color:var(--mute)}
+.ir{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr auto;gap:8px;align-items:end;padding:10px 0;border-top:1px solid var(--line)}
+.ir b{display:block;padding:7px 0}
+@media(max-width:640px){.ir{grid-template-columns:1fr 1fr 1fr auto}.ir .nm{grid-column:1/-1}}
+.copy{background:var(--panel);border:1px dashed var(--line);border-radius:10px;padding:14px;margin-top:20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+
+/* larger, friendlier */
+html{font-size:18px}html.xl{font-size:21px}
+:root{--bg:#f3f8f8;--panel:#fff}
+input{min-height:48px;background:#fff;border-width:2px}
+input:focus{border-color:var(--accent)}
+.lbl{font-size:.88rem}
+.btn{min-height:48px;transition:transform .15s}.btn:active{transform:scale(.95)}
+.ghost{min-width:48px;min-height:48px;border:2px solid var(--line);border-radius:8px}
+.ghost.sure{background:var(--bad);color:#fff;border-color:var(--bad)}
+.stats#sum{background:#00565e;color:#fff;border-radius:16px;padding:20px;justify-content:space-between}
+#sum .lbl{color:#cfe9ea}#sum .ok{color:#8ff0c8}#sum .bad{color:#ffb3ba}
+.help{color:var(--mute);margin:14px 2px 0}
+section.g{padding:0;border-top:1px solid var(--line);border-left:8px solid var(--accent);overflow:hidden}
+.hd{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;color:inherit;padding:16px}
+.hd:hover{background:var(--line)}
+.ic{font-size:1.6rem;width:52px;height:52px;border-radius:50%;background:var(--line);display:grid;place-items:center;flex:none;transition:transform .3s}
+.hd:hover .ic{transform:rotate(-8deg) scale(1.1)}
+.tt{flex:1;min-width:0}.tt h2{display:block}.tt small{font-size:.9rem;color:var(--mute)}
+.ch{font-size:1.6rem;color:var(--accent);transition:transform .3s}.open .ch{transform:rotate(180deg)}
+.hd+.trk{margin:0 16px 14px;height:12px}
+.bar{height:12px;transition:width .8s ease}
+.body{padding:0 16px 16px}.open .body.anim{animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(-10px)}}
+#toast{position:fixed;left:50%;bottom:0;margin-bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,200%);opacity:0;background:#00565e;color:#fff;padding:12px 22px;border-radius:30px;font-weight:700;transition:.35s;pointer-events:none}
+#toast.on{transform:translate(-50%,0);opacity:1}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+:root{--bg:#fff7ec;--ink:#33142a;--mute:#76586b;--line:#f0dcc8;--accent:#7a1148}
+body{background:radial-gradient(#e9b86b55 2px,transparent 2.5px) 0 0/28px 28px,var(--bg)}
+main{max-width:980px}
+.hero{background:radial-gradient(#ffd36a40 2px,transparent 3px) 0 0/24px 24px,linear-gradient(135deg,#5a0b3a,#9b1553 60%,#c2410c);color:#fff;border-radius:28px;padding:22px;border-bottom:10px double #ffc94d;box-shadow:0 14px 30px #7a114840}
+.hero h1{font-size:2.1rem;font-weight:800;color:#ffd772;line-height:1.2}
+.hero .top .lbl,.hero p{color:#ffe9d2;margin:0}
+.hero .btn{background:#ffc94d;color:#4a0a2e;font-weight:700;border-radius:30px}
+.hero input{border-color:#ffc94d;border-radius:12px}
+.money{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+#ring{--p:0;width:150px;height:150px;border-radius:50%;background:conic-gradient(#ffc94d calc(var(--p)*1%),#ffffff30 0);display:grid;place-items:center;flex:none;transition:--p 1s}
+@property --p{syntax:'<number>';inherits:false;initial-value:0}
+#ring span{width:116px;height:116px;border-radius:50%;background:#6e0f43;display:grid;place-content:center;text-align:center;font-weight:800;font-size:1.7rem;line-height:1.1}
+#ring small{font-size:.8rem;font-weight:500}
+.stats#sum{background:none;padding:0;flex:1;gap:12px}
+#sum>div{background:#ffffff1f;border-radius:16px;padding:12px 16px;flex:1;min-width:150px}
+#groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));grid-auto-flow:row dense;gap:16px}
+#groups h3{grid-column:1/-1;font-size:1.5rem;font-weight:800;color:#7a1148;margin:20px 0 -4px}
+section.g{margin:0;border:0;border-radius:22px;background:#fff;box-shadow:0 6px 18px color-mix(in srgb,var(--accent) 22%,transparent);transition:transform .2s,box-shadow .2s}
+section.g:not(.open):hover{transform:translateY(-5px)}
+.hd{flex-direction:column;text-align:center;background:linear-gradient(160deg,var(--accent),color-mix(in srgb,var(--accent) 65%,#000));color:#fff;height:100%}
+.hd:hover{background:linear-gradient(160deg,var(--accent),var(--accent))}
+.ic{background:#fff;width:68px;height:68px;font-size:2.1rem;box-shadow:0 0 0 4px #ffc94d}
+.hd h2{color:#fff;font-weight:800;line-height:1.25}.hd small,.ch{color:#fff}.hd .bad{color:#ffe08a;font-weight:700}
+section.g:not(.open) .trk{display:none}
+section.open{grid-column:1/-1}.open .hd{flex-direction:row;text-align:left;height:auto}
+.open .hd+.trk{margin-top:14px}
+.ir{background:var(--line);border:0;border-radius:14px;padding:12px;margin-top:10px}
+.copy{border:2px dashed #c2410c;background:#fff}
+
+.hero{position:relative;overflow:hidden;padding-top:52px}
+#thoranam{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;border-top:3px solid #ffc94d}
+#thoranam i{width:14px;height:34px;background:#4c9a2a;border-radius:0 80% 0 80%;transform-origin:top;animation:sway 2.4s ease-in-out infinite alternate}
+#thoranam i:nth-child(even){height:18px;width:18px;border-radius:50%;background:#ff9f1c;animation-delay:-1.2s}
+@keyframes sway{from{rotate:-12deg}to{rotate:12deg}}
+.lamp{display:inline-block;animation:glow 1.3s ease-in-out infinite alternate}
+@keyframes glow{from{filter:drop-shadow(0 0 2px #ffb300)}to{filter:drop-shadow(0 0 14px #ffd54a);scale:1.08}}
+#kolam{position:absolute;right:-30px;bottom:-30px;width:190px;opacity:.35;pointer-events:none;fill:none;stroke:#ffe9a8;stroke-width:2}
+#kolam path{stroke-dasharray:100;animation:draw 3s ease both}
+@keyframes draw{from{stroke-dashoffset:100}}
+.hero .top,.money{position:relative}
+#mood{font-weight:700;font-size:1.15rem;text-align:center;margin:18px 0 0;color:#7a1148}
+.petal{position:fixed;left:50%;bottom:70px;font-size:1.4rem;pointer-events:none;animation:fly 1.2s ease-out forwards}
+@keyframes fly{to{translate:var(--x) var(--y);rotate:320deg;opacity:0}}
+input,button{font-family:"Times New Roman",Times,serif}
+h1,h2,h3,.lbl,button,.ir .nm input{text-transform:capitalize}
+
+/* more colour */
+body{background:radial-gradient(#e9b86b55 2px,transparent 2.5px) 0 0/28px 28px,linear-gradient(180deg,#fff3dc,#ffe9ee 35%,#efeaff 68%,#e2f6f1)}
+#sum>div:nth-child(1){background:linear-gradient(135deg,#1d4ed8,#6d28d9)}
+#sum>div:nth-child(2){background:linear-gradient(135deg,#be185d,#c2410c)}
+#sum>div:nth-child(3){background:linear-gradient(135deg,#047857,#0f766e)}
+#sum>div{border:2px solid #ffffff55}
+#sum .lbl{color:#fff}#sum .ok{color:#d1fae5}#sum .bad{color:#ffe08a}
+#mood{background:linear-gradient(90deg,#fde68a,#fbcfe8,#c7d2fe,#a7f3d0);border-radius:30px;padding:10px 16px}
+#groups h3{background:linear-gradient(90deg,#7a1148,#c2410c,#0f766e);-webkit-background-clip:text;background-clip:text;color:transparent}
+section.open{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 16%,#fff),#fff8e8)}
+.open .body .gh{background:linear-gradient(90deg,#ffe7a3,#ffd0c2);border-radius:16px;padding:14px}
+.open .gh .lbl{color:#5a0b3a;font-weight:700}
+.body .stats>div{flex:1;min-width:150px;border-radius:14px;padding:10px 14px;background:#ffe0ec;color:#8a1650}
+.body .stats>div+div{background:#d8f3e8;color:#065f46}
+.body .stats .lbl{color:inherit}
+.body .stats{margin-bottom:10px}
+.ir{--t:#2563eb;background:color-mix(in srgb,var(--t) 13%,#fff);border-left:8px solid var(--t)}
+.ir:nth-child(5n+1){--t:#db2777}
+.ir:nth-child(5n+2){--t:#ea7a0c}
+.ir:nth-child(5n+3){--t:#059669}
+.ir:nth-child(5n+4){--t:#7c3aed}
+.ir input{border-color:color-mix(in srgb,var(--t) 45%,#fff)}
+.ir input:focus{border-color:var(--t)}
+.ir .lbl{color:color-mix(in srgb,var(--t) 55%,#000);font-weight:700}
+.ir .nm input{font-weight:700}
+.ir b{background:#d1fae5;color:#065f46;border-radius:10px;padding:10px;text-align:center}
+.ir b.bad{background:#ffe0e3;color:#b4182d}
+.ir:last-child{--t:#c59208;background:#fff4c2;border:2px dashed var(--t);border-left-width:8px;border-left-style:solid}
+.body .btn{background:linear-gradient(135deg,#9b1553,#c2410c)}
+.ghost{background:#fff}
+
+/* phone layout */
+button,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@media(max-width:640px){
+html{font-size:17px}html.xl{font-size:20px}
+main{padding:8px 10px calc(40px + env(safe-area-inset-bottom,0px))}
+.hero{padding:42px 12px 12px;border-radius:22px;border-bottom-width:6px}
+.hero h1{font-size:1.45rem}
+.hero .top{display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:12px}
+.hero .top>div{grid-column:1/-1}
+.hero .top>label{grid-column:1;grid-row:2;display:block;min-width:0}
+.hero .top>label .lbl{display:none}
+.hero #mon{width:100%!important;min-height:48px}
+.hero #size{grid-column:2;grid-row:2;padding:6px 12px;font-size:.9rem}
+#kolam{display:none}
+.money{display:grid;grid-template-columns:auto 1fr;gap:10px}
+#ring{width:96px;height:96px}#ring span{width:74px;height:74px;font-size:1.25rem}#ring small{font-size:.65rem}
+.stats#sum{display:contents}
+#sum>div{min-width:0;padding:8px 12px}
+#sum .big{font-size:1.5rem;overflow-wrap:anywhere}
+#sum>div:nth-child(1){grid-column:2}
+#sum>div:nth-child(2){grid-column:1;grid-row:2}
+#sum>div:nth-child(3){grid-column:2;grid-row:2}
+#mood{font-size:1rem;margin-top:12px;padding:8px 12px}
+.help{font-size:.9rem;margin-top:10px}
+#groups{grid-template-columns:1fr 1fr;gap:10px}
+#groups h3{font-size:1.25rem;margin-top:12px}
+section.g{border-radius:18px;min-width:0;scroll-margin-top:calc(8px + env(safe-area-inset-top,0px))}
+section.g:not(.open):hover{transform:none}
+section.g:not(.open) .hd{padding:12px 8px;gap:6px;justify-content:flex-start}
+section.g:not(.open) .ic{width:52px;height:52px;font-size:1.6rem}
+section.g:not(.open) h2{font-size:1.05rem;overflow-wrap:anywhere}
+section.g:not(.open) .ch{display:none}
+section.open{overflow:visible}
+.open .hd{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;padding:10px 12px;border-radius:18px 18px 0 0}
+.open .ic{width:44px;height:44px;font-size:1.35rem}
+.body{padding:0 8px 10px}
+.gh>label,.gh input{width:100%}
+.gh input{font-size:1.4rem;font-weight:700}
+.body .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.body .stats>div{min-width:0}
+.ir{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:10px 8px}
+.ir .nm{grid-column:1/3;grid-row:1}
+.ir .ghost{grid-column:3;grid-row:1;justify-self:end;line-height:1.1;font-size:.9rem}
+.ir input{padding:6px 8px}
+.ir b{min-height:48px;padding:11px 2px;font-size:.95rem;overflow-wrap:anywhere}
+.ir:last-child .nm{grid-column:1/-1}
+.ir:last-child>div:nth-child(2){grid-column:1}
+.ir:last-child>div:nth-child(3),.ir:last-child>div:nth-child(4){display:none}
+.ir:last-child .btn{grid-column:2/-1}
+.copy .btn{width:100%}
+}
+.kural{margin:16px 0 0;padding:14px 12px;text-align:center;border-radius:18px;background:linear-gradient(135deg,#fff1b8,#ffd9b0);border:2px solid #e3a21a;color:#5a0b3a}
+.kural blockquote{margin:0;font:700 1rem/1.8 "Noto Serif Tamil","Tamil Sangam MN",serif}
+.kural p{margin:6px 0 2px;font-size:.95rem}
+.kural figcaption{font-size:.82rem;font-weight:700;color:#9b1553}
+@media(max-width:360px){.kural blockquote{font-size:.85rem}}
+.kural strong{display:block;font-size:1.1rem;color:#9b1553;margin-bottom:4px}
+.kural+.kural{margin-top:10px}
+section.g[data-g="Farm"],section.g[data-g="Exports"]{grid-column:1/-1}
+body{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27240%27%20height%3D%27240%27%20opacity%3D%27.5%27%3E%3Cg%20transform%3D%27translate%2818%2030%29%20rotate%28-18%29%27%3E%3Crect%20width%3D%2796%27%20height%3D%2750%27%20rx%3D%276%27%20fill%3D%27%23b9e4bd%27%20stroke%3D%27%232e7d32%27%20stroke-width%3D%272%27/%3E%3Crect%20x%3D%276%27%20y%3D%276%27%20width%3D%2784%27%20height%3D%2738%27%20rx%3D%274%27%20fill%3D%27none%27%20stroke%3D%27%232e7d32%27/%3E%3Ccircle%20cx%3D%2748%27%20cy%3D%2725%27%20r%3D%2713%27%20fill%3D%27%23e4f5e4%27%20stroke%3D%27%232e7d32%27/%3E%3Ctext%20x%3D%2748%27%20y%3D%2731%27%20font-size%3D%2718%27%20font-weight%3D%27700%27%20text-anchor%3D%27middle%27%20fill%3D%27%231b5e20%27%3E%E2%82%B9%3C/text%3E%3C/g%3E%3Cg%20transform%3D%27translate%28128%20140%29%20rotate%2816%29%27%3E%3Crect%20width%3D%2796%27%20height%3D%2750%27%20rx%3D%276%27%20fill%3D%27%23b9e4bd%27%20stroke%3D%27%232e7d32%27%20stroke-width%3D%272%27/%3E%3Crect%20x%3D%276%27%20y%3D%276%27%20width%3D%2784%27%20height%3D%2738%27%20rx%3D%274%27%20fill%3D%27none%27%20stroke%3D%27%232e7d32%27/%3E%3Ccircle%20cx%3D%2748%27%20cy%3D%2725%27%20r%3D%2713%27%20fill%3D%27%23e4f5e4%27%20stroke%3D%27%232e7d32%27/%3E%3Ctext%20x%3D%2748%27%20y%3D%2731%27%20font-size%3D%2718%27%20font-weight%3D%27700%27%20text-anchor%3D%27middle%27%20fill%3D%27%231b5e20%27%3E%E2%82%B9%3C/text%3E%3C/g%3E%3Ccircle%20cx%3D%27182%27%20cy%3D%2752%27%20r%3D%2717%27%20fill%3D%27%23ffd45c%27%20stroke%3D%27%23c58a00%27%20stroke-width%3D%272%27/%3E%3Ctext%20x%3D%27182%27%20y%3D%2759%27%20font-size%3D%2720%27%20font-weight%3D%27700%27%20text-anchor%3D%27middle%27%20fill%3D%27%238a5a00%27%3E%E2%82%B9%3C/text%3E%3Ccircle%20cx%3D%2756%27%20cy%3D%27178%27%20r%3D%2717%27%20fill%3D%27%23ffd45c%27%20stroke%3D%27%23c58a00%27%20stroke-width%3D%272%27/%3E%3Ctext%20x%3D%2756%27%20y%3D%27185%27%20font-size%3D%2720%27%20font-weight%3D%27700%27%20text-anchor%3D%27middle%27%20fill%3D%27%238a5a00%27%3E%E2%82%B9%3C/text%3E%3Ccircle%20cx%3D%27208%27%20cy%3D%2788%27%20r%3D%2717%27%20fill%3D%27%23ffd45c%27%20stroke%3D%27%23c58a00%27%20stroke-width%3D%272%27/%3E%3Ctext%20x%3D%27208%27%20y%3D%2795%27%20font-size%3D%2720%27%20font-weight%3D%27700%27%20text-anchor%3D%27middle%27%20fill%3D%27%238a5a00%27%3E%E2%82%B9%3C/text%3E%3C/svg%3E") 0 0/220px 220px,linear-gradient(180deg,#f1f8e4,#e3f4e1 50%,#fdf3d6)}
+#groups h3,.help{background-color:#fffdf4e8;border-radius:12px;padding:4px 10px}
+#groups h3{color:#7a1148;background-image:none;-webkit-background-clip:border-box;background-clip:border-box}
+@supports not (background:color-mix(in srgb,red 50%,blue)){.hd,.hd:hover{background:var(--accent)}section.g{box-shadow:0 6px 18px #0002}section.open{background:#fff8e8}.ir{background:#fff3e0}.ir input{border-color:var(--t)}.ir .lbl{color:#4a2a1a}}
+</style>
+</head>
+<body>
+<noscript><p style="padding:24px;font:18px Times,serif">This budget page needs JavaScript. Please open it in Safari from its link instead of a file preview.</p></noscript>
+<main>
+<header class="hero"><div id="thoranam" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><svg id="kolam" viewBox="0 0 200 200" aria-hidden="true"><path pathLength="100" d="M100 100C70 70 75 25 100 10C125 25 130 70 100 100" transform="rotate(0 100 100)"/><path pathLength="100" d="M100 100C70 70 75 25 100 10C125 25 130 70 100 100" transform="rotate(45 100 100)"/><path pathLength="100" d="M100 100C70 70 75 25 100 10C125 25 130 70 100 100" transform="rotate(90 100 100)"/><path pathLength="100" d="M100 100C70 70 75 25 100 10C125 25 130 70 100 100" transform="rotate(135 100 100)"/><path pathLength="100" d="M100 100C70 70 75 25 100 10C125 25 130 70 100 100" transform="rotate(180 100 100)"/><path pathLength="100" d="M100 100C70 70 75 25 100 10C125 25 130 70 100 100" transform="rotate(225 100 100)"/><path pathLength="100" d="M100 100C70 70 75 25 100 10C125 25 130 70 100 100" transform="rotate(270 100 100)"/><path pathLength="100" d="M100 100C70 70 75 25 100 10C125 25 130 70 100 100" transform="rotate(315 100 100)"/><path pathLength="100" d="M100 30L170 100L100 170L30 100Z"/></svg><div class="top"><div><h1><span class="lamp">🪔</span> Selva Then Family</h1></div><button class="btn" id="size">Bigger text</button><label><span class="lbl">Month</span><input id="mon" type="month" style="width:auto"></label></div>
+<div class="money"><div id="ring" role="img"><span></span></div><div class="stats num" id="sum"></div></div></header>
+<figure class="kural"><strong>Earn</strong><blockquote lang="ta">செய்க பொருளைச் செறுநர் செருக்கறுக்கும்<br>எஃகதனிற் கூரியது இல்.</blockquote><p>Earn wealth: there is no sharper weapon to cut down the pride of your foes.</p><figcaption>Thirukkural 759</figcaption></figure>
+<figure class="kural"><strong>Save</strong><blockquote lang="ta">ஆகாறு அளவிட்டி தாயினுங் கேடில்லை<br>போகாறு அகலாக் கடை.</blockquote><p>A small income does no harm, as long as spending does not grow beyond it.</p><figcaption>Thirukkural 478</figcaption></figure>
+<figure class="kural"><strong>Spend</strong><blockquote lang="ta">ஈதல் இசைபட வாழ்தல் அதுவல்லது<br>ஊதியம் இல்லை உயிர்க்கு.</blockquote><p>Give to others and live with a good name; life has no greater gain.</p><figcaption>Thirukkural 231</figcaption></figure>
+<p id="mood" aria-live="polite"></p>
+<p class="help">Tap a section to open it. Type the amounts and they save by themselves.</p>
+<div id="copy"></div>
+<div id="groups"></div>
+</main>
+<div id="toast" role="status">✓ Saved</div>
+<script>
+const KEY='stsm-budget-v1';
+const PPL=['Selvakumaran','Thenmozhi','Senathipathy','Mahilmannan'];
+const P={'Home':['Electricity','WiFi','Phone bills','OTT subscriptions','Gas','Newspaper','Household cleaning materials'],
+'Food and groceries':['Kitchen groceries','Dairy products','Non-veg meat','Eggs','Cooking oil','Vegetables and fruits','Dry fruits and nuts','Soup and pulses','Aqua water maintenance','Outside food'],
+'Household staffs':['Home maid','Entrance maid','Iron and laundry'],
+'Office':['Office essentials','Driver salary'],
+'Vehicle and commutation':['All vehicle fuel','Toll recharges','Washing kit'],
+'Medical and healthcare':[],
+'Social expenses':['Religious expenses','Family function expenses','Donations','Family outings'],
+'Lifestyle and recreation':['Vaigai Club','Entertainment',...PPL.flatMap(p=>['Shopping','Grooming','Cosmetics'].map(x=>x+' – '+p))],
+'Miscellaneous expenses':[],'Farm':[],'Exports':[]};
+const C={'Home':'#c2570c','Food and groceries':'#9a7b0a','Household staffs':'#8a5a3c','Office':'#455a75','Vehicle and commutation':'#0e86b4','Medical and healthcare':'#00707a','Social expenses':'#b0245f','Lifestyle and recreation':'#6a3fb5','Miscellaneous expenses':'#5a6670','Farm':'#2e7d32','Exports':'#1d5fd1'};
+const G=Object.keys(P);
+const IC=['🏠','🛒','🧹','💼','🚗','🩺','🤝','🎉','🧾','🌾','🚢'];
+const open=new Set();let fresh=null,old={},tm;
+const toast=()=>{const t=$('#toast');t.classList.add('on');if(!matchMedia('(prefers-reduced-motion:reduce)').matches)for(let i=0;i<14;i++){const f=document.createElement('span');f.className='petal';f.textContent=i%2?'🌼':'🌸';f.style.setProperty('--x',(Math.random()*300-150)+'px');f.style.setProperty('--y',-(80+Math.random()*220)+'px');document.body.append(f);setTimeout(()=>f.remove(),1300)}clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('on'),1400)};
+const count=(el,a,b)=>{const t0=performance.now(),f=t=>{const k=Math.min(1,(t-t0)/600);el.textContent=inr(k<1?Math.round(a+(b-a)*k):b);if(k<1&&el.isConnected)requestAnimationFrame(f)};if(a!==b&&!matchMedia('(prefers-reduced-motion:reduce)').matches)requestAnimationFrame(f)};
+let S={months:{}},arm=null;
+try{const r=localStorage.getItem(KEY);if(r)S=JSON.parse(r)}catch(e){}
+S.months=S.months||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));if(document.readyState!=='loading'&&document.querySelector('.hd'))toast()}catch(e){alertFail()}};
+function alertFail(){const t=document.querySelector('#toast');t.textContent='Could not save on this device';t.classList.add('on')}
+// one-time: add the default Home items to months saved before they existed
+if(!S.homeAdded){
+  Object.values(S.months).forEach(m=>{const h=m.Home;if(!h)return;
+    const have=new Set(h.items.map(i=>i.name.trim().toLowerCase()));
+    P.Home.filter(n=>!have.has(n.toLowerCase())).forEach(n=>h.items.push({id:Math.random().toString(36).slice(2,9),name:n,budget:0,spent:0}))});
+  S.homeAdded=true;save();
+}
+const $=s=>document.querySelector(s);
+const inr=n=>(n<0?'−':'')+'₹'+Math.abs(Math.round(n*100)/100).toLocaleString('en-IN');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9);
+const d0=new Date(),ym=d0.getFullYear()+'-'+String(d0.getMonth()+1).padStart(2,'0');
+let mon=ym;
+const seed=g=>({alloc:0,items:P[g].map(n=>({id:uid(),name:n,budget:0,spent:0}))});
+const mk=()=>Object.fromEntries(G.map(g=>[g,seed(g)]));
+const norm=m=>{G.forEach(g=>{if(!m[g])m[g]=seed(g)});return m};
+const ens=()=>norm(S.months[mon]=S.months[mon]||{});
+const sumS=g=>g.items.reduce((s,i)=>s+(+i.spent||0),0), sumB=g=>g.items.reduce((s,i)=>s+(+i.budget||0),0);
+const hv=m=>G.some(g=>m[g]&&(m[g].alloc||m[g].items.some(i=>i.budget||i.spent)));const prevKey=()=>Object.keys(S.months).filter(k=>k<mon&&hv(S.months[k])).sort().pop();
+const num=(f,g,id,v)=>`<input type="number" inputmode="decimal" min="0" step="any" placeholder="0" value="${v||''}" data-f="${f}" data-g="${g}" data-id="${id}" aria-label="${f}">`;
+
+function render(){
+  const d=ens();
+  let ta=0,ts=0;G.forEach(g=>{ta+=+d[g].alloc||0;ts+=sumS(d[g])});
+  $('#sum').innerHTML=`<div><span class="lbl">Budget Allocated</span><span class="big">${inr(ta)}</span></div><div><span class="lbl">Spent</span><span class="big">${inr(ts)}</span></div><div><span class="lbl">Balance</span><span class="big ${ta-ts<0?'bad':'ok'}">${inr(ta-ts)}</span></div>`;
+  const pk=prevKey(),empty=!hv(d);
+  $('#copy').innerHTML=empty&&pk?`<div class="copy"><span>Nothing planned for this month yet.</span><button class="btn" data-copy="${pk}">Copy budgets from ${pk}</button></div>`:'';
+  $('#groups').innerHTML=G.map((n,ix)=>{
+    const g=d[n],bs=sumB(g),sp=sumS(g),al=+g.alloc||0,bal=al-sp,pct=al>0?Math.min(100,sp/al*100):(sp?100:0);
+    const hint=bs>al?`<span class="bad">Item budgets add up to ${inr(bs)}, which is ${inr(bs-al)} more than allocated.</span>`:`${inr(al-bs)} of the allocation is not assigned to items yet.`;
+    const on=open.has(n);
+    return `${ix===0?'<h3>Monthly expenses</h3>':ix===9?'<h3>Farm</h3>':ix===10?'<h3>Exports</h3>':''}<section class="g${on?' open':''}" style="--accent:${C[n]}" data-g="${n}"><button class="hd" data-tog="${n}" aria-expanded="${on}"><span class="ic" aria-hidden="true">${IC[ix]}</span><span class="tt"><h2>${n}</h2><small class="num">Spent ${inr(sp)}${al?` of ${inr(al)}`:''}${bal<0&&al?' · <span class="bad">Over budget</span>':''}</small></span><span class="ch" aria-hidden="true">▾</span></button>
+    <div class="trk"><div class="bar${bal<0?' over':''}" data-w="${pct}" style="width:${old[n]||0}%"></div></div>
+    ${on?`<div class="body${fresh===n?' anim':''}"><div class="gh"><label><span class="lbl">Money set aside this month (₹)</span><input type="number" inputmode="decimal" min="0" step="any" placeholder="0" value="${al||''}" data-al="${n}"></label></div>
+    <div class="stats num" style="font-size:1rem"><div><span class="lbl">Spent</span>${inr(sp)}</div><div><span class="lbl">Balance after spending</span><span class="${bal<0?'bad':'ok'}">${inr(bal)}</span></div></div>
+    <div class="note">${hint}</div>
+    ${g.items.map(i=>`<div class="ir"><div class="nm"><span class="lbl">Item</span><input value="${esc(i.name)}" data-f="name" data-g="${n}" data-id="${i.id}" aria-label="Item name"></div><div><span class="lbl">Budget</span>${num('budget',n,i.id,i.budget)}</div><div><span class="lbl">Spent</span>${num('spent',n,i.id,i.spent)}</div><div><span class="lbl">Left</span><b class="num ${i.budget-i.spent<0?'bad':''}">${inr((+i.budget||0)-(+i.spent||0))}</b></div><button class="ghost${arm===i.id?' sure':''}" data-deli="${i.id}" aria-label="Remove item">${arm===i.id?'Tap again to remove':'✕'}</button></div>`).join('')}
+    <div class="ir"><div class="nm"><span class="lbl">New item</span><input data-nn placeholder="Type item name"></div><div><span class="lbl">Budget</span><input data-nb type="number" inputmode="decimal" min="0" step="any" placeholder="0"></div><div></div><div></div><button class="btn" data-addi="${n}">Add item</button></div></div>`:''}</section>`}).join('');
+  const used=ta?Math.round(ts/ta*100):0,rg=$('#ring');rg.querySelector('span').innerHTML=ta?used+'%<small>used</small>':'<small>Set money<br>aside below</small>';rg.setAttribute('aria-label',used+'% used');requestAnimationFrame(()=>rg.style.setProperty('--p',Math.min(used,100)));
+  $('#mood').textContent=!ta?'🌱 Start by setting aside money in a section.':ts>ta?'🌧️ Spending has crossed this month\'s budget.':ts>ta*.8?'🌤️ Careful, most of the money is used.':'🌻 Going well, the family is within budget.';
+  const vals=[ta,ts,ta-ts];document.querySelectorAll('#sum .big').forEach((el,k)=>count(el,old.v?old.v[k]:0,vals[k]));old.v=vals;
+  const bars=[...document.querySelectorAll('.bar')];requestAnimationFrame(()=>requestAnimationFrame(()=>bars.forEach(x=>{x.style.width=x.dataset.w+'%';old[x.closest('section').dataset.g]=x.dataset.w})));
+  fresh=null;
+}
+function redraw(){const e=document.activeElement,d=e&&e.dataset,key=d&&(d.al?`[data-al="${d.al}"]`:d.f?`[data-f="${d.f}"][data-id="${d.id}"]`:null);render();if(key){const x=document.querySelector(key);if(x)x.focus()}}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const D=b.dataset;
+  if(b.id==='size'){const x=document.documentElement.classList.toggle('xl');b.textContent=x?'Smaller text':'Bigger text';try{localStorage.setItem('stsm-xl',x?'1':'')}catch(e){}return}
+  if(D.tog){const n=D.tog;if(open.has(n))open.delete(n);else{open.add(n);fresh=n}arm=null;render();const h=document.querySelector(`[data-tog="${n}"]`);h.focus({preventScroll:true});if(matchMedia('(max-width:640px)').matches)h.closest('section').scrollIntoView({block:'start'});return}
+  if(D.addi){const s=b.closest('section'),nm=s.querySelector('[data-nn]');if(!nm.value.trim()){nm.focus();return}ens()[D.addi].items.push({id:uid(),name:nm.value.trim(),budget:parseFloat(s.querySelector('[data-nb]').value)||0,spent:0});save();arm=null}
+  else if(D.deli){if(arm===D.deli){const g=b.closest('section').dataset.g,m=ens();m[g].items=m[g].items.filter(i=>i.id!==D.deli);arm=null;save()}else arm=D.deli}
+  else if(D.copy){const src=S.months[D.copy],m=ens();G.forEach(g=>{const s=src[g]||seed(g);m[g]={alloc:s.alloc,items:s.items.map(i=>({id:uid(),name:i.name,budget:i.budget,spent:0}))}});save()}
+  else return;
+  render();
+});
+document.addEventListener('change',e=>{
+  const t=e.target,D=t.dataset;
+  if(t.id==='mon'){mon=t.value||ym}
+  else if(D.al){ens()[D.al].alloc=parseFloat(t.value)||0;save()}
+  else if(D.f){const i=ens()[D.g].items.find(x=>x.id===D.id);if(i){i[D.f]=D.f==='name'?t.value.trim()||i.name:(parseFloat(t.value)||0);save()}}
+  else return;
+  arm=null;setTimeout(redraw,200);
+});
+$('#mon').value=mon;
+try{if(localStorage.getItem('stsm-xl')){document.documentElement.classList.add('xl');$('#size').textContent='Smaller text'}}catch(e){}
+render();
+</script>
+</body>
+</html>
